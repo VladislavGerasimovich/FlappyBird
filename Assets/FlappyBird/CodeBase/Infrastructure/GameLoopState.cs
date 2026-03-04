@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace FlappyBird.CodeBase.Infrastructure
 {
     public class GameLoopState : IState
@@ -10,9 +12,11 @@ namespace FlappyBird.CodeBase.Infrastructure
             _gameStateMachine = gameStateMachine;
             _sceneLoader = sceneLoader;
         }
-        
+
         public void Enter()
-        { }
+        {
+            Debug.Log("[GameLoopState]");
+        }
 
         public void Exit()
         { }

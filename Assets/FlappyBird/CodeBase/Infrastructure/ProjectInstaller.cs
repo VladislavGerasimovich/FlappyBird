@@ -1,3 +1,6 @@
+using FlappyBird.CodeBase.App;
+using FlappyBird.CodeBase.Infrastructure.Signals;
+using FlappyBird.CodeBase.UI;
 using UnityEngine;
 using Zenject;
 
@@ -10,9 +13,19 @@ namespace FlappyBird.CodeBase.Infrastructure
     {
         public override void InstallBindings()
         {
-            this.Container.BindInterfacesAndSelfTo<Game>().AsSingle();
-            this.Container.BindInterfacesAndSelfTo<SceneLoader>().AsSingle();
-            this.Container.Bind<GameStateMachine>().AsSingle();
+            Container.BindInterfacesAndSelfTo<Game>().AsSingle();
+            Container.BindInterfacesAndSelfTo<SceneLoader>().AsSingle();
+            Container.Bind<ApplicationFinisher>().AsSingle();
+            Container.Bind<GameStateMachine>().AsSingle();
+            
+            SignalBusInstaller.Install(Container);
+            DeclareSignals();
+        }
+
+        private void DeclareSignals()
+        {
+            Container.DeclareSignal<PlayButtonClickedSignal>();
+            Container.DeclareSignal<ExitButtonClickedSignal>();
         }
     }
 }

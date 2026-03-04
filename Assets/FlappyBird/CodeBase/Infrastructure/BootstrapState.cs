@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace FlappyBird.CodeBase.Infrastructure
 {
     public class BootstrapState : IState
@@ -20,6 +22,7 @@ namespace FlappyBird.CodeBase.Infrastructure
 
         private void EnterLoadMenuLoader()
         {
+            Debug.Log("[BootstrapState.EnterLoadMenuLoader]");
             _gameStateMachine.Enter<LoadMenuState>();
         }
 
