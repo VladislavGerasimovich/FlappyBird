@@ -11,14 +11,15 @@ namespace FlappyBird.CodeBase.Infrastructure
         private Dictionary<Type, IState> _states;
         private IState _currentState;
 
-        public GameStateMachine(SceneLoader sceneLoader, SignalBus signalBus, ApplicationFinisher applicationFinisher, LoadingScreenController loadingScreenController)
+        public GameStateMachine(SceneLoader sceneLoader, SignalBus signalBus, ApplicationFinisher applicationFinisher,
+            LoadingScreenController loadingScreenController)
         {
             _states = new Dictionary<Type, IState>();
             _states[typeof(BootstrapState)] = new BootstrapState(this, sceneLoader);
             _states[typeof(LoadMenuState)] = new LoadMenuState(this, sceneLoader, loadingScreenController);
             _states[typeof(MenuLoopState)] = new MenuLoopState(this, signalBus, applicationFinisher);
             _states[typeof(LoadGameState)] = new LoadGameState(this, sceneLoader, loadingScreenController);
-            _states[typeof(GameLoopState)] = new GameLoopState(this, sceneLoader);
+            _states[typeof(GameLoopState)] = new GameLoopState(this, applicationFinisher);
         }
 
         public void Enter<TState>() where TState : IState

@@ -15,8 +15,8 @@ namespace FlappyBird.CodeBase.Infrastructure.Installers
 
         public override void InstallBindings()
         {
-            Container.BindInterfacesTo<StartGameButton>().AsSingle().WithArguments(this.playButton).NonLazy();
-            Container.BindInterfacesTo<ExitGameButton>().AsSingle().WithArguments(this.exitButton).NonLazy();
+            Container.BindInterfacesTo<StartGameButton>().AsSingle().WithArguments(playButton).NonLazy();
+            Container.BindInterfacesTo<ExitGameButton>().AsSingle().WithArguments(exitButton).NonLazy();
         }
     }
 }

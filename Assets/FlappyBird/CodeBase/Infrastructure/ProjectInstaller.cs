@@ -1,6 +1,5 @@
 using FlappyBird.CodeBase.App;
 using FlappyBird.CodeBase.Infrastructure.Signals;
-using FlappyBird.CodeBase.UI;
 using UnityEngine;
 using Zenject;
 

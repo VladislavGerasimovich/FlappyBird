@@ -1,5 +1,4 @@
 using FlappyBird.CodeBase.UI;
-using UnityEngine;
 
 namespace FlappyBird.CodeBase.Infrastructure
 {
@@ -21,7 +20,6 @@ namespace FlappyBird.CodeBase.Infrastructure
 
         public void Enter()
         {
-            Debug.Log("[LoadMenuState.Enter]");
             _loadingScreenController.Show();
             _sceneLoader.LoadScene(MENU, EnterMenu);
         }

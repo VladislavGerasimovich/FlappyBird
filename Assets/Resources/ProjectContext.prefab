@@ -48,7 +48,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5a41ed66fbaad16499ff5be1c055b9ab, type: 2}
   _monoInstallers: []
   _installerPrefabs:
-  - {fileID: 5698167305250485779, guid: e4cabb74605aaef40a6627bb5c987a01, type: 3}
+  - {fileID: 114041051378951989, guid: a371b2f31d60f6d4c8bbb4e7e4bc824a, type: 3}
   _parentNewObjectsUnderContext: 1
   _editorReflectionBakingCoverageMode: 0
   _buildsReflectionBakingCoverageMode: 0

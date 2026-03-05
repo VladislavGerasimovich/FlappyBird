@@ -1,6 +1,5 @@
 using FlappyBird.CodeBase.App;
 using FlappyBird.CodeBase.Infrastructure.Signals;
-using UnityEngine;
 using Zenject;
 
 namespace FlappyBird.CodeBase.Infrastructure
@@ -33,7 +32,6 @@ namespace FlappyBird.CodeBase.Infrastructure
 
         private void OnPlayButtonClicked()
         {
-            Debug.Log("[MenuLoopState.OnPlayButtonClicked]");
             _gameStateMachine.Enter<LoadGameState>();
         }
 

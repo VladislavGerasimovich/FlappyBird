@@ -3,13 +3,14 @@ using Zenject;
 
 namespace FlappyBird.CodeBase.UI
 {
-    public class LoadingScreenInitializer : MonoInstaller
+    public class LoadingScreenInstaller : MonoInstaller
     {
         [SerializeField] private LoadingScreenController loadingScreenController;
 
         public override void InstallBindings()
         {
-            this.Container.Bind<LoadingScreenController>().FromComponentInNewPrefab(loadingScreenController).AsSingle();
+            loadingScreenController.Hide();
+            Container.Bind<LoadingScreenController>().FromComponentInNewPrefab(loadingScreenController).AsSingle();
         }
     }
 }
