@@ -1,7 +1,8 @@
+using FlappyBird.CodeBase.UI;
 using UnityEngine;
 using Zenject;
 
-namespace FlappyBird.CodeBase.UI
+namespace FlappyBird.CodeBase.Infrastructure.Installers
 {
     public class LoadingScreenInstaller : MonoInstaller
     {

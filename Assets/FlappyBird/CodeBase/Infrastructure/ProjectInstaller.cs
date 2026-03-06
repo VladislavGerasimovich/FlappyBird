@@ -1,5 +1,6 @@
 using FlappyBird.CodeBase.App;
 using FlappyBird.CodeBase.Infrastructure.Signals;
+using FlappyBird.CodeBase.InputSystem;
 using UnityEngine;
 using Zenject;
 
@@ -25,6 +26,8 @@ namespace FlappyBird.CodeBase.Infrastructure
         {
             Container.DeclareSignal<PlayButtonClickedSignal>();
             Container.DeclareSignal<ExitButtonClickedSignal>();
+            Container.DeclareSignal<RestartGameButtonClickedSignal>();
+            Container.DeclareSignal<ReturnToMenuButtonClickedSignal>();
         }
     }
 }

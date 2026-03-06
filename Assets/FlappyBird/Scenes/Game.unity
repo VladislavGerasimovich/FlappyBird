@@ -293,6 +293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1406657736}
   - component: {fileID: 1406657737}
+  - component: {fileID: 1406657738}
   m_Layer: 0
   m_Name: '[System]'
   m_TagString: Untagged
@@ -328,7 +329,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _scriptableObjectInstallers: []
-  _monoInstallers: []
+  _monoInstallers:
+  - {fileID: 1406657738}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -346,6 +348,19 @@ MonoBehaviour:
   _parentNewObjectsUnderSceneContext: 0
   _contractNames: []
   _parentContractNames: []
+--- !u!114 &1406657738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1406657733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bde363ea2594464488533c53585117e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerFactory: {fileID: 11400000, guid: 9525e3ca19063874fb59a909b2fdb1cc, type: 2}
 --- !u!1001 &5867367258690712447
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -494,6 +509,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameOverScreenCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7789477210327530050, guid: c08ce23b6b2c86145938fd613ea556cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -510,6 +529,10 @@ PrefabInstance:
     - target: {fileID: 3016325817901458426, guid: 36771b446bc0f694886355c96bce7cff, type: 3}
       propertyPath: m_Name
       value: GameMenuCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 3016325817901458426, guid: 36771b446bc0f694886355c96bce7cff, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3648151797236492794, guid: 36771b446bc0f694886355c96bce7cff, type: 3}
       propertyPath: m_Pivot.x
@@ -723,6 +746,10 @@ PrefabInstance:
     - target: {fileID: 5778896203457688889, guid: e8f61027f3c49834da021ba848a5c637, type: 3}
       propertyPath: m_Name
       value: PauseMenuCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 5778896203457688889, guid: e8f61027f3c49834da021ba848a5c637, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7928716074135680226, guid: e8f61027f3c49834da021ba848a5c637, type: 3}
       propertyPath: m_AnchorMax.y
