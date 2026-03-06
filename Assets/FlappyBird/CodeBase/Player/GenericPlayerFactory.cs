@@ -3,7 +3,7 @@ using UnityEngine;
 namespace FlappyBird.CodeBase.Character
 {
     [CreateAssetMenu(fileName = "GenericPlayerFactory", menuName = "Factories/GenericPlayerFactory")]
-    public class GenericRaceFactory : PlayerFactorySO
+    public class GenericPlayerFactory : PlayerFactorySO
     {
         [SerializeField] protected GameObject _player;
 

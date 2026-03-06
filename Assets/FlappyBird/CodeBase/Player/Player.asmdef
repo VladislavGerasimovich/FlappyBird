@@ -2,7 +2,9 @@
     "name": "Character",
     "rootNamespace": "",
     "references": [
-        "GUID:0d8beb7f090555447a6cf5ce9e54dbb4"
+        "GUID:0d8beb7f090555447a6cf5ce9e54dbb4",
+        "GUID:98363e7a434c41ab9d5ddf0411862798",
+        "GUID:2a899a646b6161c4d9d1d4b4e06799f3"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

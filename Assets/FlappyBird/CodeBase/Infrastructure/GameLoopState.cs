@@ -1,6 +1,5 @@
 using FlappyBird.CodeBase.App;
 using FlappyBird.CodeBase.Infrastructure.Signals;
-using UnityEngine;
 using Zenject;
 
 namespace FlappyBird.CodeBase.Infrastructure
@@ -45,11 +44,6 @@ namespace FlappyBird.CodeBase.Infrastructure
         private void OnExitButtonClicked()
         {
             _applicationFinisher.Finish();
-        }
-
-        private void OnPlayerDeath()
-        {
-            Time.timeScale = 0;
         }
     }
 }

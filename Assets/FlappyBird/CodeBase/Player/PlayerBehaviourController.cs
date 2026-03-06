@@ -1,5 +1,6 @@
 using System;
 using FlappyBird.CodeBase.Character;
+using FlappyBird.CodeBase.Infrastructure.Signals;
 using Zenject;
 
 namespace FlappyBird.CodeBase.Infrastructure
@@ -7,29 +8,47 @@ namespace FlappyBird.CodeBase.Infrastructure
     public class PlayerBehaviourController : IInitializable, IDisposable
     {
         private IPlayerFactory _playerFactory;
-
-        public event Action OnPlayerDeathEvent;
+        private SignalBus _signalBus;
+        
         public IPlayer Player { get; private set; }
+        public bool IsDead { get; private set; }
 
-        public PlayerBehaviourController(IPlayerFactory playerFactory)
+        public PlayerBehaviourController(IPlayerFactory playerFactory, SignalBus signalBus)
         {
             _playerFactory = playerFactory;
+            _signalBus = signalBus;
         }
 
         public void Initialize()
         {
             Player = _playerFactory.CreatePlayer();
-            Player.OnDeathEvent += OnDeath;
+            Player.OnDeathEvent += OnPlayerDied;
+            Player.OnResetEvent += OnRevived;
+            _signalBus.Subscribe<RestartGameButtonClickedSignal>(OnRestartGameButtonClicked);
         }
 
         public void Dispose()
         {
-            Player.OnDeathEvent -= OnDeath;
+            Player.OnDeathEvent -= OnPlayerDied;
+            Player.OnResetEvent -= OnRevived;
+            _signalBus.Unsubscribe<RestartGameButtonClickedSignal>(OnRestartGameButtonClicked);
         }
 
-        private void OnDeath()
+        private void OnPlayerDied()
         {
-            OnPlayerDeathEvent?.Invoke();
+            _signalBus.Fire<PlayerDiedSignal>();
+            IsDead = true;
+        }
+
+        private void OnRevived()
+        {
+            _signalBus.Fire<PlayerRevivedSignal>();
+            IsDead = false;
+        }
+
+        private void OnRestartGameButtonClicked()
+        {
+            Player.Revive();
         }
     }
 }

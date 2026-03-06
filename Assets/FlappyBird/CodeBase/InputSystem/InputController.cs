@@ -1,4 +1,3 @@
-using FlappyBird.CodeBase.Character;
 using FlappyBird.CodeBase.Infrastructure;
 using UnityEngine;
 using Zenject;
@@ -16,7 +15,7 @@ namespace FlappyBird.CodeBase.InputSystem
 
         public void Tick()
         {
-            if (_playerBehaviourController.Player == null)
+            if (_playerBehaviourController.Player == null && _playerBehaviourController.IsDead == false)
                 return;
 
             if (Input.GetKeyDown(KeyCode.Space))

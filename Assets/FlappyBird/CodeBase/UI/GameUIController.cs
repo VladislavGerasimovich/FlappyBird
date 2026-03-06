@@ -1,7 +1,6 @@
 using System;
 using FlappyBird.CodeBase.Infrastructure.Signals;
 using FlappyBird.CodeBase.UI;
-using UnityEngine;
 using Zenject;
 
 namespace FlappyBird.CodeBase.Infrastructure
@@ -10,39 +9,44 @@ namespace FlappyBird.CodeBase.Infrastructure
     {
         private GameMenuScreenController _gameMenuScreenController;
         private PauseMenuScreenController _pauseMenuScreenController;
-        private PlayerBehaviourController _playerBehaviourController;
         private GameOverScreenController _gameOverScreenController;
         private SignalBus _signalBus;
 
-        public GameUIController(PlayerBehaviourController playerBehaviourController, SignalBus signalBus)
+        public event Action OnPauseMenuButtonClickedEvent;
+        public event Action OnReturnToGameButtonClickedEvent;
+
+        public GameUIController(SignalBus signalBus,
+            GameMenuScreenController gameMenuScreenController,
+            PauseMenuScreenController pauseMenuScreenController, GameOverScreenController gameOverScreenController)
         {
-            _playerBehaviourController = playerBehaviourController;
             _signalBus = signalBus;
+            _gameMenuScreenController = gameMenuScreenController;
+            _pauseMenuScreenController = pauseMenuScreenController;
+            _gameOverScreenController = gameOverScreenController;
         }
 
         public void Initialize()
         {
-            _gameMenuScreenController = GameObject.FindObjectOfType<GameMenuScreenController>();
+            _signalBus.Subscribe<PlayerDiedSignal>(OnPlayerDied);
+
             _gameMenuScreenController.Show();
             _gameMenuScreenController.PauseButton.onClick.AddListener(OnPauseMenuButtonClicked);
 
-            _pauseMenuScreenController = GameObject.FindObjectOfType<PauseMenuScreenController>();
             _pauseMenuScreenController.Hide();
             _pauseMenuScreenController.ReturnToGameButton.onClick.AddListener(OnReturnToGameButtonClicked);
             _pauseMenuScreenController.ReturnToMenuButton.onClick.AddListener(OnReturnToMenuButtonClicked);
             _pauseMenuScreenController.ExitGameButton.onClick.AddListener(OnExitButtonClicked);
 
-            _gameOverScreenController = GameObject.FindObjectOfType<GameOverScreenController>();
             _gameOverScreenController.Hide();
             _gameOverScreenController.RestartButton.onClick.AddListener(OnRestartButtonClicked);
             _gameOverScreenController.ReturnToMenuButton.onClick.AddListener(OnReturnToMenuButtonClicked);
             _gameOverScreenController.ExitGameButton.onClick.AddListener(OnExitButtonClicked);
-
-            _playerBehaviourController.OnPlayerDeathEvent += OnPlayerDeathEvent;
         }
 
         public void Dispose()
         {
+            _signalBus.Unsubscribe<PlayerDiedSignal>(OnPlayerDied);
+
             _gameMenuScreenController.Hide();
             _pauseMenuScreenController.Hide();
             _gameMenuScreenController.PauseButton.onClick.RemoveListener(OnPauseMenuButtonClicked);
@@ -54,26 +58,24 @@ namespace FlappyBird.CodeBase.Infrastructure
             _gameOverScreenController.RestartButton.onClick.RemoveListener(OnRestartButtonClicked);
             _gameOverScreenController.ReturnToMenuButton.onClick.RemoveListener(OnReturnToMenuButtonClicked);
             _gameOverScreenController.ExitGameButton.onClick.RemoveListener(OnExitButtonClicked);
-            _playerBehaviourController.OnPlayerDeathEvent -= OnPlayerDeathEvent;
         }
 
         private void OnPauseMenuButtonClicked()
         {
             _gameMenuScreenController.Hide();
             _pauseMenuScreenController.Show();
-            Time.timeScale = 0;
+            OnPauseMenuButtonClickedEvent?.Invoke();
         }
 
         private void OnReturnToGameButtonClicked()
         {
-            Time.timeScale = 1;
             _gameMenuScreenController.Show();
             _pauseMenuScreenController.Hide();
+            OnReturnToGameButtonClickedEvent?.Invoke();
         }
 
         private void OnReturnToMenuButtonClicked()
         {
-            Time.timeScale = 1;
             _gameMenuScreenController.Hide();
             _pauseMenuScreenController.Hide();
             _signalBus.Fire<ReturnToMenuButtonClickedSignal>();
@@ -84,7 +86,7 @@ namespace FlappyBird.CodeBase.Infrastructure
             _signalBus.Fire<ExitButtonClickedSignal>();
         }
 
-        private void OnPlayerDeathEvent()
+        private void OnPlayerDied()
         {
             _gameMenuScreenController.Hide();
             _pauseMenuScreenController.Hide();
@@ -94,6 +96,9 @@ namespace FlappyBird.CodeBase.Infrastructure
         private void OnRestartButtonClicked()
         {
             _signalBus.Fire<RestartGameButtonClickedSignal>();
+            _gameMenuScreenController.Show();
+            _pauseMenuScreenController.Hide();
+            _gameOverScreenController.Hide();
         }
     }
 }
