@@ -25,6 +25,9 @@ namespace FlappyBird.CodeBase.Infrastructure
         {
             Container.DeclareSignal<PlayButtonClickedSignal>();
             Container.DeclareSignal<ExitButtonClickedSignal>();
+            Container.DeclareSignal<RestartGameButtonClickedSignal>();
+            Container.DeclareSignal<ReturnToMenuButtonClickedSignal>();
+            Container.DeclareSignal<PlayerDiedSignal>();
         }
     }
 }

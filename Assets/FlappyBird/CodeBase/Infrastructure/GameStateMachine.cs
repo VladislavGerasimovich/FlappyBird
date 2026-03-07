@@ -19,7 +19,7 @@ namespace FlappyBird.CodeBase.Infrastructure
             _states[typeof(LoadMenuState)] = new LoadMenuState(this, sceneLoader, loadingScreenController);
             _states[typeof(MenuLoopState)] = new MenuLoopState(this, signalBus, applicationFinisher);
             _states[typeof(LoadGameState)] = new LoadGameState(this, sceneLoader, loadingScreenController);
-            _states[typeof(GameLoopState)] = new GameLoopState(this, applicationFinisher);
+            _states[typeof(GameLoopState)] = new GameLoopState(this, signalBus, applicationFinisher);
         }
 
         public void Enter<TState>() where TState : IState
