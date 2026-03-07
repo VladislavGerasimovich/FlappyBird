@@ -5,10 +5,10 @@
         "GUID:0d8beb7f090555447a6cf5ce9e54dbb4",
         "GUID:d5408b136e724e72b8edf9d301ad00db",
         "GUID:98363e7a434c41ab9d5ddf0411862798",
-        "GUID:aa49543b739a25048bf42a6a1b3d5fbb",
-        "GUID:591d5483af02411189b1455c90ad2c37",
         "GUID:448684ad7b932394b89995926dbf6e09",
-        "GUID:e2a3a844d9404d708c753ba656a3281e"
+        "GUID:e2a3a844d9404d708c753ba656a3281e",
+        "GUID:591d5483af02411189b1455c90ad2c37",
+        "GUID:aa49543b739a25048bf42a6a1b3d5fbb"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

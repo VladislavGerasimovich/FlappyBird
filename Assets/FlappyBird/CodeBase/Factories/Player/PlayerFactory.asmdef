@@ -1,0 +1,16 @@
+{
+    "name": "PlayerFactory",
+    "rootNamespace": "",
+    "references": [
+        "GUID:448684ad7b932394b89995926dbf6e09"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -23,6 +23,9 @@ namespace FlappyBird.CodeBase.UI
 
         public void Hide()
         {
+            if (_canvasGroup == null)
+                return;
+            
             _canvasGroup.alpha = 0;
             _canvasGroup.interactable = false;
             _canvasGroup.blocksRaycasts = false;

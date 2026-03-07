@@ -11,52 +11,23 @@ public class PoolMono<T> where T : MonoBehaviour
 
     private List<T> pool;
 
-    public PoolMono(T prefab, int count) 
+    public IEnumerable<T> Pool => pool;
+
+    public PoolMono(T prefab, int count)
     {
         this.prefab = prefab;
         this.container = null;
         this.CreatePool(count);
     }
 
-    public PoolMono(T prefab, int count, Transform container) 
+    public PoolMono(T prefab, int count, Transform container)
     {
         this.prefab = prefab;
         this.container = container;
         this.CreatePool(count);
     }
-    
-    private void CreatePool(int count) 
-    {
-        this.pool = new List<T>();
-        for (int i = 0; i < count; i++)
-            this.CreateObject();
-    }
 
-    private T CreateObject(bool isActiveByDefault = false) 
-    {
-        var createdObject = Object.Instantiate(this.prefab, this.container);
-        createdObject.gameObject.SetActive(isActiveByDefault);
-        this.pool.Add(createdObject);
-        return createdObject;
-    }
-    
-    public bool HasFreeElement(out T element) 
-    {
-        foreach (var mono in pool) 
-        {
-            if (!mono.gameObject.activeInHierarchy) 
-            {
-                element = mono;
-                mono.gameObject.SetActive(true);
-                return true;
-            }
-        }
-
-        element = null;
-        return false;
-    }
-    
-    public T GetFreeElement() 
+    public T GetFreeElement()
     {
         if (this.HasFreeElement(out var element))
             return element;
@@ -65,5 +36,44 @@ public class PoolMono<T> where T : MonoBehaviour
             return this.CreateObject(true);
 
         throw new Exception($"There is no free elements in pool of type {typeof(T)}");
+    }
+
+    public void ResetElements()
+    {
+        foreach (var item in this.pool)
+        {
+            item.gameObject.SetActive(false);
+        }
+    }
+
+    private void CreatePool(int count)
+    {
+        this.pool = new List<T>();
+        for (int i = 0; i < count; i++)
+            this.CreateObject();
+    }
+
+    private T CreateObject(bool isActiveByDefault = false)
+    {
+        var createdObject = Object.Instantiate(this.prefab, this.container);
+        createdObject.gameObject.SetActive(isActiveByDefault);
+        this.pool.Add(createdObject);
+        return createdObject;
+    }
+
+    private bool HasFreeElement(out T element)
+    {
+        foreach (var mono in pool)
+        {
+            if (!mono.gameObject.activeInHierarchy)
+            {
+                element = mono;
+                //mono.gameObject.SetActive(true);
+                return true;
+            }
+        }
+
+        element = null;
+        return false;
     }
 }

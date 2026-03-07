@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using FlappyBird.CodeBase.App;
-using FlappyBird.CodeBase.InputSystem;
 using FlappyBird.CodeBase.UI;
 using Zenject;
 

@@ -23,14 +23,12 @@ namespace FlappyBird.CodeBase.Infrastructure
         {
             Player = _playerFactory.CreatePlayer();
             Player.OnDeathEvent += OnPlayerDied;
-            Player.OnResetEvent += OnRevived;
             _signalBus.Subscribe<RestartGameButtonClickedSignal>(OnRestartGameButtonClicked);
         }
 
         public void Dispose()
         {
             Player.OnDeathEvent -= OnPlayerDied;
-            Player.OnResetEvent -= OnRevived;
             _signalBus.Unsubscribe<RestartGameButtonClickedSignal>(OnRestartGameButtonClicked);
         }
 
@@ -40,15 +38,10 @@ namespace FlappyBird.CodeBase.Infrastructure
             IsDead = true;
         }
 
-        private void OnRevived()
-        {
-            _signalBus.Fire<PlayerRevivedSignal>();
-            IsDead = false;
-        }
-
         private void OnRestartGameButtonClicked()
         {
             Player.Revive();
+            IsDead = false;
         }
     }
 }

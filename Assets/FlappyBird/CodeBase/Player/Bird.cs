@@ -14,7 +14,6 @@ namespace FlappyBird.CodeBase.Character
         private IPlayer _playerImplementation;
 
         public event Action OnDeathEvent;
-        public event Action OnResetEvent;
 
         private void Awake()
         {
@@ -38,18 +37,12 @@ namespace FlappyBird.CodeBase.Character
         {
             _rigidbody.velocity = Vector2.zero;
             transform.position = Vector2.zero;
-            OnResetEvent?.Invoke();
-        }
-
-        public void Die()
-        {
-            OnDeathEvent?.Invoke();
         }
 
         private void ProcessCollision(IInteractable interactable)
         {
             if (interactable is Pipe || interactable is Ground)
-                Die();
+                OnDeathEvent?.Invoke();
         }
     }
 }

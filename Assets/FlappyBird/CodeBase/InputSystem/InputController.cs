@@ -15,10 +15,10 @@ namespace FlappyBird.CodeBase.InputSystem
 
         public void Tick()
         {
-            if (_playerBehaviourController.Player == null && _playerBehaviourController.IsDead == false)
+            if (_playerBehaviourController.Player == null || _playerBehaviourController.IsDead == true)
                 return;
 
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Input.GetKeyDown(KeyCode.W))
             {
                 _playerBehaviourController.Player.Jump();
             }

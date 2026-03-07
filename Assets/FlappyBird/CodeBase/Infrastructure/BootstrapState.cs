@@ -24,6 +24,7 @@ namespace FlappyBird.CodeBase.Infrastructure
         }
 
         public void Exit()
-        { }
+        {
+        }
     }
 }

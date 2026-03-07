@@ -1,9 +1,7 @@
 {
     "name": "Pipes",
     "rootNamespace": "",
-    "references": [
-        "GUID:dfc3c13a4a1d4e14486f35b5dec50614"
-    ],
+    "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

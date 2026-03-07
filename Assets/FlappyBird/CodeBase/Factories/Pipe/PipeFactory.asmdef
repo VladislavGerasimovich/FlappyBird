@@ -1,0 +1,17 @@
+{
+    "name": "PipeFactory",
+    "rootNamespace": "",
+    "references": [
+        "GUID:493224d87a4141cc8f72fb348365b212",
+        "GUID:dfc3c13a4a1d4e14486f35b5dec50614"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

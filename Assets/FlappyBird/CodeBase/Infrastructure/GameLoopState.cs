@@ -21,24 +21,18 @@ namespace FlappyBird.CodeBase.Infrastructure
         public void Enter()
         {
             _signalBus.Subscribe<ExitButtonClickedSignal>(OnExitButtonClicked);
-            _signalBus.Subscribe<RestartGameButtonClickedSignal>(OnRestartGameButtonClicked);
             _signalBus.Subscribe<ReturnToMenuButtonClickedSignal>(OnReturnToMenuButtonClicked);
         }
 
         public void Exit()
         {
             _signalBus.Unsubscribe<ExitButtonClickedSignal>(OnExitButtonClicked);
-            _signalBus.Unsubscribe<RestartGameButtonClickedSignal>(OnRestartGameButtonClicked);
             _signalBus.Unsubscribe<ReturnToMenuButtonClickedSignal>(OnReturnToMenuButtonClicked);
         }
 
         private void OnReturnToMenuButtonClicked()
         {
             _gameStateMachine.Enter<LoadMenuState>();
-        }
-
-        private void OnRestartGameButtonClicked()
-        {
         }
 
         private void OnExitButtonClicked()
