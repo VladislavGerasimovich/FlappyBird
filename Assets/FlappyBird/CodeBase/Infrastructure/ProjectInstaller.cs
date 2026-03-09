@@ -16,6 +16,7 @@ namespace FlappyBird.CodeBase.Infrastructure
             Container.BindInterfacesAndSelfTo<SceneLoader>().AsSingle();
             Container.Bind<ApplicationFinisher>().AsSingle();
             Container.Bind<GameStateMachine>().AsSingle();
+            Container.Bind<YandexSDK>().AsSingle();
             
             SignalBusInstaller.Install(Container);
             DeclareSignals();
