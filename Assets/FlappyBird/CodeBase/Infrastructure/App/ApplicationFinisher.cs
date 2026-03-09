@@ -8,7 +8,7 @@ namespace FlappyBird.CodeBase.App
         {
 #if UNITY_EDITOR
             EditorApplication.isPlaying = false;
-#else
+#elif !UNITY_WEBGL
             Application.Quit(0);
 #endif
         }

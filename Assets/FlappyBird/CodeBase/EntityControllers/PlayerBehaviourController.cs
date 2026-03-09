@@ -9,14 +9,16 @@ namespace FlappyBird.CodeBase.Infrastructure
     {
         private IPlayerFactory _playerFactory;
         private SignalBus _signalBus;
-        
+        private YandexSDK _yandexSDK;
+
         public IPlayer Player { get; private set; }
         public bool IsDead { get; private set; }
 
-        public PlayerBehaviourController(IPlayerFactory playerFactory, SignalBus signalBus)
+        public PlayerBehaviourController(IPlayerFactory playerFactory, SignalBus signalBus, YandexSDK yandexSDK)
         {
             _playerFactory = playerFactory;
             _signalBus = signalBus;
+            _yandexSDK = yandexSDK;
         }
 
         public void Initialize()
@@ -34,6 +36,7 @@ namespace FlappyBird.CodeBase.Infrastructure
 
         private void OnPlayerDied()
         {
+            _yandexSDK.ShowInterstitalAd();
             _signalBus.Fire<PlayerDiedSignal>();
             IsDead = true;
         }
