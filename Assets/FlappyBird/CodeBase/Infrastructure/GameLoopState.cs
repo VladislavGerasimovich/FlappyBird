@@ -1,43 +1,14 @@
-using FlappyBird.CodeBase.App;
-using FlappyBird.CodeBase.Infrastructure.Signals;
-using Zenject;
+using System.Collections.Generic;
+using FlappyBird.CodeBase.Infrastructure.Transitions;
 
 namespace FlappyBird.CodeBase.Infrastructure
 {
-    public class GameLoopState : IState
+    public class GameLoopState : State
     {
-        private GameStateMachine _gameStateMachine;
-        private ApplicationFinisher _applicationFinisher;
-        private SignalBus _signalBus;
-
-        public GameLoopState(GameStateMachine gameStateMachine, SignalBus signalBus,
-            ApplicationFinisher applicationFinisher)
+        public GameLoopState(ReturnToMenuTransition returnToMenuTransition)
         {
-            _gameStateMachine = gameStateMachine;
-            _applicationFinisher = applicationFinisher;
-            _signalBus = signalBus;
-        }
-
-        public void Enter()
-        {
-            _signalBus.Subscribe<ExitButtonClickedSignal>(OnExitButtonClicked);
-            _signalBus.Subscribe<ReturnToMenuButtonClickedSignal>(OnReturnToMenuButtonClicked);
-        }
-
-        public void Exit()
-        {
-            _signalBus.Unsubscribe<ExitButtonClickedSignal>(OnExitButtonClicked);
-            _signalBus.Unsubscribe<ReturnToMenuButtonClickedSignal>(OnReturnToMenuButtonClicked);
-        }
-
-        private void OnReturnToMenuButtonClicked()
-        {
-            _gameStateMachine.Enter<LoadMenuState>();
-        }
-
-        private void OnExitButtonClicked()
-        {
-            _applicationFinisher.Finish();
+            Transitions = new List<Transition>();
+            Transitions.Add(returnToMenuTransition);
         }
     }
 }

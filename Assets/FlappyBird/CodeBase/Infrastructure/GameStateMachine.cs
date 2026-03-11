@@ -1,32 +1,51 @@
-using System;
-using System.Collections.Generic;
-using FlappyBird.CodeBase.App;
-using FlappyBird.CodeBase.UI;
 using Zenject;
 
 namespace FlappyBird.CodeBase.Infrastructure
 {
-    public class GameStateMachine
+    public class GameStateMachine : IInitializable, ITickable
     {
-        private Dictionary<Type, IState> _states;
-        private IState _currentState;
+        private State _firstState;
+        private State _currentState;
+        private State _nextState;
 
-        public GameStateMachine(SceneLoader sceneLoader, SignalBus signalBus, ApplicationFinisher applicationFinisher,
-            LoadingScreenController loadingScreenController)
+        public GameStateMachine(BootstrapState bootstrapState)
         {
-            _states = new Dictionary<Type, IState>();
-            _states[typeof(BootstrapState)] = new BootstrapState(this, sceneLoader);
-            _states[typeof(LoadMenuState)] = new LoadMenuState(this, sceneLoader, loadingScreenController);
-            _states[typeof(MenuLoopState)] = new MenuLoopState(this, signalBus, applicationFinisher);
-            _states[typeof(LoadGameState)] = new LoadGameState(this, sceneLoader, loadingScreenController);
-            _states[typeof(GameLoopState)] = new GameLoopState(this, signalBus, applicationFinisher);
+            _firstState = bootstrapState;
         }
 
-        public void Enter<TState>() where TState : IState
+        public void Initialize()
         {
-            _currentState?.Exit();
-            _currentState = _states[typeof(TState)];
-            _currentState.Enter();
+            Reset(_firstState);
+        }
+
+        public void Tick()
+        {
+            if (_currentState == null)
+                return;
+
+            _nextState = _currentState.GetNextState();
+
+            if (_nextState != null)
+                Transit(_nextState);
+        }
+        
+        private void Transit(State newState)
+        {
+            if (_currentState != null)
+                _currentState.Exit();
+
+            _currentState = newState;
+
+            if (_currentState != null)
+                _currentState.Enter();
+        }
+
+        private void Reset(State startState)
+        {
+            _currentState = startState;
+
+            if (_currentState != null)
+                _currentState.Enter();
         }
     }
 }

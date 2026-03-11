@@ -1,37 +1,36 @@
+using System.Collections.Generic;
+using FlappyBird.CodeBase.Infrastructure.Transitions;
 using FlappyBird.CodeBase.UI;
 
 namespace FlappyBird.CodeBase.Infrastructure
 {
-    public class LoadMenuState : IState
+    public class LoadMenuState : State
     {
         private const string MENU = "Menu";
 
         private SceneLoader _sceneLoader;
-        private GameStateMachine _gameStateMachine;
         private LoadingScreenController _loadingScreenController;
 
-        public LoadMenuState(GameStateMachine gameStateMachine, SceneLoader sceneLoader,
-            LoadingScreenController loadingScreenController)
+        public LoadMenuState(SceneLoader sceneLoader,
+            LoadingScreenController loadingScreenController, MenuLoopTransition menuLoopTransition)
         {
-            _gameStateMachine = gameStateMachine;
             _sceneLoader = sceneLoader;
             _loadingScreenController = loadingScreenController;
+            Transitions = new List<Transition>();
+            Transitions.Add(menuLoopTransition);
         }
 
-        public void Enter()
+        public override void Enter()
         {
+            base.Enter();
             _loadingScreenController.Show();
-            _sceneLoader.LoadScene(MENU, EnterMenu);
+            _sceneLoader.LoadScene(MENU);
         }
 
-        private void EnterMenu()
+        public override void Exit()
         {
+            base.Exit();
             _loadingScreenController.Hide();
-            _gameStateMachine.Enter<MenuLoopState>();
-        }
-
-        public void Exit()
-        {
         }
     }
 }

@@ -1,9 +1,10 @@
 using FlappyBird.CodeBase.App;
 using FlappyBird.CodeBase.Infrastructure.Signals;
+using FlappyBird.CodeBase.Infrastructure.Transitions;
 using UnityEngine;
 using Zenject;
 
-namespace FlappyBird.CodeBase.Infrastructure
+namespace FlappyBird.CodeBase.Infrastructure.Installers
 {
     [CreateAssetMenu(
         fileName = "ProjectInstaller",
@@ -12,11 +13,21 @@ namespace FlappyBird.CodeBase.Infrastructure
     {
         public override void InstallBindings()
         {
-            Container.BindInterfacesAndSelfTo<Game>().AsSingle();
             Container.BindInterfacesAndSelfTo<SceneLoader>().AsSingle();
-            Container.Bind<ApplicationFinisher>().AsSingle();
-            Container.Bind<GameStateMachine>().AsSingle();
+            Container.BindInterfacesTo<ApplicationFinisher>().AsSingle();
             Container.Bind<YandexSDK>().AsSingle();
+            Container.BindInterfacesTo<GameStateMachine>().AsSingle();
+            
+            Container.Bind<BootstrapState>().AsSingle();
+            Container.Bind<LoadMenuState>().AsSingle();
+            Container.Bind<MenuLoopState>().AsSingle();
+            Container.Bind<LoadGameState>().AsSingle();
+            Container.Bind<GameLoopState>().AsSingle();
+            Container.BindInterfacesAndSelfTo<GameLoopTransition>().AsSingle();
+            Container.BindInterfacesAndSelfTo<LoadGameTransition>().AsSingle();
+            Container.BindInterfacesAndSelfTo<LoadMenuTransition>().AsSingle();
+            Container.BindInterfacesAndSelfTo<MenuLoopTransition>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ReturnToMenuTransition>().AsSingle();
             
             SignalBusInstaller.Install(Container);
             DeclareSignals();

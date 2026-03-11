@@ -2,12 +2,11 @@ using UnityEngine;
 
 namespace FlappyBird.CodeBase.Character
 {
-    [CreateAssetMenu(fileName = "GenericPlayerFactory", menuName = "Factories/GenericPlayerFactory")]
-    public class GenericPlayerFactory : PlayerFactorySO
+    public class GenericPlayerFactory : MonoBehaviour, IPlayerFactory
     {
         [SerializeField] protected GameObject _player;
 
-        public override IPlayer CreatePlayer()
+        public IPlayer CreatePlayer()
         {
             var instance = Instantiate(_player, Vector3.zero, Quaternion.identity);
             

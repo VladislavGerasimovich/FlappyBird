@@ -2,7 +2,6 @@
     "name": "InputSystem",
     "rootNamespace": "",
     "references": [
-        "GUID:0d8beb7f090555447a6cf5ce9e54dbb4",
         "GUID:448684ad7b932394b89995926dbf6e09",
         "GUID:822712d8b2edc19498e9b539ccb3f0b8"
     ],
