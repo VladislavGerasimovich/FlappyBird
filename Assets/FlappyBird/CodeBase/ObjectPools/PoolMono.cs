@@ -68,7 +68,6 @@ public class PoolMono<T> where T : MonoBehaviour
             if (!mono.gameObject.activeInHierarchy)
             {
                 element = mono;
-                //mono.gameObject.SetActive(true);
                 return true;
             }
         }

@@ -1,30 +1,27 @@
+using System.Collections.Generic;
+using FlappyBird.CodeBase.Infrastructure.Transitions;
+
 namespace FlappyBird.CodeBase.Infrastructure
 {
-    public class BootstrapState : IState
+    public class BootstrapState : State
     {
         private const string INIT = "Init";
 
         private SceneLoader _sceneLoader;
-        private GameStateMachine _gameStateMachine;
+        private LoadMenuTransition _loadMenuTransition;
 
-        public BootstrapState(GameStateMachine gameStateMachine, SceneLoader sceneLoader)
+        public BootstrapState(SceneLoader sceneLoader, LoadMenuTransition loadMenuTransition)
         {
-            _gameStateMachine = gameStateMachine;
             _sceneLoader = sceneLoader;
+            _loadMenuTransition = loadMenuTransition;
+            Transitions = new List<Transition>();
+            Transitions.Add(_loadMenuTransition);
         }
 
-        public void Enter()
+        public override void Enter()
         {
-            _sceneLoader.LoadScene(INIT, EnterLoadMenuLoader);
-        }
-
-        private void EnterLoadMenuLoader()
-        {
-            _gameStateMachine.Enter<LoadMenuState>();
-        }
-
-        public void Exit()
-        {
+            base.Enter();
+            _sceneLoader.LoadScene(INIT);
         }
     }
 }

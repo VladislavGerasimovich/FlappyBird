@@ -1,19 +1,18 @@
 using UnityEngine;
+using Zenject;
 
-[CreateAssetMenu(fileName = "GenericPipeFactory", menuName = "Factories/GenericPipeFactory")]
-public class GenericPipeFactory : PipeFactorySO
+public class GenericPipeFactory : MonoBehaviour, IPipeFactory, IInitializable, ITickable
 {
     [SerializeField] private int count;
     [SerializeField] private bool autoExpand;
     [SerializeField] private GenericPipe pipePrefab;
 
+    private Vector3 _despawnPoint;
     private PoolMono<GenericPipe> _pool;
     private GenericPipe _tempPipe;
-
     private Camera _camera;
-    private Vector3 _despawnPoint;
 
-    public override void Initialize()
+    public void Initialize()
     {
         GameObject genericPipeFactoryContainer = new GameObject("GenericPipeFactoryContainer");
         _pool = new PoolMono<GenericPipe>(pipePrefab, count, genericPipeFactoryContainer.transform);
@@ -22,21 +21,24 @@ public class GenericPipeFactory : PipeFactorySO
         _despawnPoint = _camera.ViewportToWorldPoint(new Vector2(-1f, 0));
     }
 
-    public override IPipe CreatePipe(Vector3 position)
+    public void Tick()
+    {
+        DisableObjectAbroadScreen();
+    }
+
+    public void CreatePipe(Vector3 position)
     {
         _tempPipe = _pool.GetFreeElement();
         _tempPipe.transform.position = position;
         _tempPipe.gameObject.SetActive(true);
-
-        return _tempPipe;
     }
 
-    public override void ResetElements()
+    public void ResetElements()
     {
         _pool.ResetElements();
     }
 
-    public override void DisableObjectAbroadScreen()
+    private void DisableObjectAbroadScreen()
     {
         foreach (GenericPipe pipe in _pool.Pool)
         {

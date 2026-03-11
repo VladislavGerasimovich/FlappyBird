@@ -9,7 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c893aca1a5f94d5e8828dbc49faabbb4, type: 3}
-  m_Name: GenericPlayerFactory
+  m_Script: {fileID: 11500000, guid: a66a93b4899541a8b9e6884118081297, type: 3}
+  m_Name: GenericPipeFactoryConfig
   m_EditorClassIdentifier: 
-  _player: {fileID: 8601639426020550463, guid: 4dd9c693a150abc498d0dd9e18be977b, type: 3}
+  Delay: 3
+  UpperBound: 4
+  LowerBound: 7

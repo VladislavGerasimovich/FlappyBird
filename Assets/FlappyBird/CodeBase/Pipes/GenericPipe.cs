@@ -1,5 +1,5 @@
 using UnityEngine;
 
-public class GenericPipe : MonoBehaviour, IPipe
+public class GenericPipe : MonoBehaviour
 {
 }

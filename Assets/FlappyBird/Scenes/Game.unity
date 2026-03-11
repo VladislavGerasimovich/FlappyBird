@@ -950,8 +950,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bde363ea2594464488533c53585117e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerFactory: {fileID: 11400000, guid: 9525e3ca19063874fb59a909b2fdb1cc, type: 2}
-  pipeFactory: {fileID: 11400000, guid: 743034b151cae0442a1c8eb7be3c902d, type: 2}
+  _genericPlayerFactory: {fileID: 8614661075371430965, guid: 026cd0c0e48d17748bbbacf9d48dd789, type: 3}
+  _genericPipeFactory: {fileID: 3206317903081511662, guid: c685abfccd53dba40be15e7c9bc9bc27, type: 3}
+  _genericPipeFactoryConfig: {fileID: 11400000, guid: 23913b30922999540a0b032250149c7f, type: 2}
 --- !u!1001 &5867367258690712447
 PrefabInstance:
   m_ObjectHideFlags: 0

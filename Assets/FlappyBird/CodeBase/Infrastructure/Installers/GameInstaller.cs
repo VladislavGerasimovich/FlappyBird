@@ -9,8 +9,9 @@ namespace FlappyBird.CodeBase.Infrastructure.Installers
 {
     public class GameInstaller : MonoInstaller
     {
-        [SerializeField] private ScriptableObject playerFactory;
-        [SerializeField] private ScriptableObject pipeFactory;
+        [SerializeField] private GenericPlayerFactory _genericPlayerFactory;
+        [SerializeField] private GenericPipeFactory _genericPipeFactory;
+        [SerializeField] private GenericPipeFactoryConfig _genericPipeFactoryConfig;
         
         public override void InstallBindings()
         {
@@ -21,9 +22,10 @@ namespace FlappyBird.CodeBase.Infrastructure.Installers
             Container.Bind<GameMenuScreenController>().FromComponentInHierarchy().AsSingle();
             Container.Bind<PauseMenuScreenController>().FromComponentInHierarchy().AsSingle();
             Container.Bind<GameOverScreenController>().FromComponentInHierarchy().AsSingle();
-            Container.Bind<IPlayerFactory>().FromInstance(playerFactory as IPlayerFactory).AsSingle();
-            Container.BindInterfacesAndSelfTo<IPipeFactory>().FromInstance(pipeFactory as IPipeFactory).AsSingle();
-            Container.BindInterfacesTo<PipesController>().AsSingle().WithArguments(3f, 4f, 7f);
+            Container.Bind<IPlayerFactory>().FromInstance(_genericPlayerFactory).AsSingle();
+            Container.Bind<GenericPipeFactoryConfig>().FromInstance(_genericPipeFactoryConfig).AsSingle();
+            Container.BindInterfacesAndSelfTo<GenericPipeFactory>().FromInstance(_genericPipeFactory).AsSingle();
+            Container.BindInterfacesTo<PipesController>().AsSingle();
         }
     }
 }
